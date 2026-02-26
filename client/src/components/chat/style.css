@@ -1,0 +1,351 @@
+/* ============================ */
+/* Общие стили для чата        */
+/* ============================ */
+.chat {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--main-background-color-chat);
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    min-width: 60px;
+    min-height: 60px;
+}
+
+.chat.open {
+    width: 300px;
+    height: 400px;
+    border-radius: 10px;
+}
+
+/* ============================ */
+/* Стили для ввода и кнопок    */
+/* ============================ */
+.chat__input {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #eee;
+    
+}
+
+.chat__input input {
+    flex-grow: 1; /* Позволяет полю ввода занимать оставшееся пространство */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-right: 10px; /* Отступ между полем ввода и кнопкой */
+}
+
+
+
+
+
+
+.button-chat {
+    width: 121px;
+    height: 42px;
+    padding: 10px;
+    margin-left: 10px;
+    background-color: var(--button-background-color);
+    color: var(--button-color);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 700;
+    font-style: normal;
+    transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+/* ============================ */
+/* Стили для заголовка и иконки */
+/* ============================ */
+.chat__header {
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.chat__icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+}
+
+.chat__icon:focus,
+.chat__icon:active {
+    outline: none;
+}
+
+/* ============================ */
+/* Стили для счетчика уведомлений */
+/* ============================ */
+.chat__count {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    background-color: var(--button-background-color);
+    color: var(--button-color);
+    border-radius: 50%;
+    width: 25px; /* Фиксированный размер счетчика */
+    height: 25px; /* Фиксированный размер счетчика */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    transition: background-color 0.6s ease, color 0.6s ease;
+
+}
+
+/* ============================ */
+/* Стили для содержимого чата    */
+/* ============================ */
+.chat__content {
+    display: none;
+    flex-direction: column;
+    height: calc(100% - 60px);
+}
+
+.chat.open .chat__content {
+    display: flex;
+}
+
+.chat__contacts {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+/* ============================ */
+/* Стили для контактов          */
+/* ============================ */
+.chat__contact {
+    padding: 10px;
+    border-bottom: 1px solid var(--chat-border-bottom-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+
+}
+
+.chat__contact-info {
+    margin-left: 10px; /* Отступ между аватаром и информацией о контакте */
+    display: flex;
+    flex-direction: column; /* Расположение по вертикали */
+}
+
+.chat__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.chat__contact-name {
+    margin-left: 10px; /* Фиксированный отступ через 5 пикселей от аватарки */
+    flex-grow: 1; /* Позволяет имени занимать оставшееся пространство */
+    text-align: left; /* Выравнивание текста по левому краю */
+    font-weight: bold; /* Выделяем имя пользователя */
+    color: var(--chat-message-other-text-color);
+    transition: color 0.6s ease;
+}
+
+.chat__contact-name-container {
+    width: calc(100% - 45px); /* Ширина контейнера равна ширине родителя минус 45 пикселей */
+    margin-left: 45px; /* Фиксированный отступ через 5 пикселей от аватарки */
+}
+
+.chat__contact-unread {
+    display: inline-block;
+    width: 25px; /* Фиксированный размер счетчика */
+    text-align: center; /* Центрирование текста */
+    background-color: var(--button-background-color);
+    color: var(--button-color);
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+    margin-left: auto; /* Позиционирование справа */
+    margin-right: 0; /* Убира ем отступ справа */
+    transition: background-color 0.6s ease, color 0.6s ease;
+
+}
+
+/* ============================ */
+/* Стили для последних сообщений  */
+/* ============================ */
+.chat__contact-last-message {
+    margin-left: 10px; /* Фиксированный отступ через 5 пикселей от имени */
+    margin-top: 2px; /* Отступ сверху для выравнивания с первой буквой имени */
+    width: 150px; /* ширина элемента */
+    white-space: nowrap; /* не переносить текст на новую строку */
+    overflow: hidden; /* сокращать текст если он не влезает в ширину */
+    text-overflow: clip; /* отрезать текст */
+    padding-right: 10px; /* добавить отступ для троеточия */
+    position: relative; /* позиционировать троеточие */
+    line-height: normal; /* выравнивание по вертикали */
+    vertical-align: middle; /* выравнивание по вертикали */
+    text-align: left; /* Выравнивание текста по левому краю */
+    font-size: 12px; /* Меньший размер шрифта для последнего сообщения */
+    color: var(--chat-contact-last-message-color); /* Цвет для последнего сообщения */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: background-color 0.6s ease, color 0.6s ease;
+
+}
+
+.chat__contact-last-message:after {
+    content: ""; /* добавлять пустой контент */
+    position: absolute; /* позиционировать троеточие */
+    right: 0; /* расположить троеточие справа */
+    top: 0; /* расположить троеточие сверху */
+    padding-left: 10px; /* добавить отступ для троеточия */
+    font-size: 12px; /* размер шрифта */
+    opacity: 0; /* прозрачность */
+}
+
+.chat__contact-last-message.long-text:after {
+    content: "..."; /* добавлять троеточие */
+    opacity: 1; /* прозрачность */
+}
+
+/* ============================ */
+/* Стили для диалогового окна   */
+/* ============================ */
+.chat__dialog-header {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid var(--chat-border-bottom-color);
+    position: relative; /* Добавляем относительное позиционирование */
+
+}
+
+.chat__dialog-header button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: none; /* Скрываем кнопку по умолчанию */
+}
+
+.chat.open .chat__dialog-header button {
+    display: block; /* Показываем кнопку когда диалог открыт */
+}
+
+.chat__dialog-header span {
+    margin-left: 10px; /* Фиксированный отступ между аватаркой и именем в диалоге */
+}
+
+/* ============================ */
+/* Стили для сообщений          */
+/* ============================ */
+.chat__messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex; /* Убедитесь, что это здесь */
+    flex-direction: column; /* Устанавливаем направление столбца */
+    
+    
+}
+
+
+
+
+.chat__message {
+    margin-bottom: 10px; /* Отступ между сообщениями */
+    padding: 10px; /* Отступ внутри сообщения */
+    border-radius: 10px; /* Закругленные углы */
+    max-width: 80%; /* Максимальная ширина сообщения */
+    word-wrap: break-word; /* Перенос слов, если сообщение слишком длинное */
+}
+
+/* Сообщения пользователя */
+.chat__message.user {
+    background-color: var(--chat-message-user-background-color); /* Лиловый фон для отправленных сообщений */
+    color: var(--chat-message-user-text-color); /* Цвет текста для отправленных сообщений */
+    align-self: flex-end; /* Выравнивание сообщений пользователя вправо */
+    font-size: 17px;
+    font-weight: 700;
+    margin-left: auto; /* Для выравнивания вправо */
+    transition: background-color 0.6s ease, color 0.6s ease;
+
+}
+
+/* Сообщения других пользователей */
+.chat__message.other {
+    background-color: var( --chat-message-other-background-color);
+    color: var(--chat-message-other-text-color);
+    align-self: flex-start; /* Выравнивание сообщений других пользователей влево */
+    margin-right: auto; /* Для выравнивания влево */
+    transition: background-color 0.6s ease, color 0.6s ease;
+
+}
+
+/* ============================ */
+/* Стили для текста сообщений   */
+/* ============================ */
+.chat__message span {
+    display: inline-block;
+    width: 100%; /* Занять всё доступное пространство */
+    word-wrap: break-word; /* Перенос слов, если сообщение слишком длинное */
+}
+
+/* ============================ */
+/* Стили для групп контактов    */
+/* ============================ */
+.chat__contact-name-group {
+    display: flex;
+    align-items: center; /* Выравнивание по центру по вертикали */
+    width: 100%; /* Занять всю ширину */
+}
+
+.chat__contact-group {
+    font-weight: bold; /* Чтобы выделить номер группы */
+    white-space: nowrap; /* Запретить перенос строки */
+    color: var(--chat-message-other-text-color);
+    transition: background-color 0.6s ease, color 0.6s ease;
+
+}
+
+/* ============================ */
+/* Стиль для иконки  */
+/* ============================ */
+.main-icon{
+    color: var(--button-background-color);
+    transition: background-color 0.6s ease, color 0.1s ease;
+
+}
+
+/* ============================ */
+/* скролл бар       */
+/* ============================ */
+::-webkit-scrollbar {
+    width: 10px; /* Ширина полосы прокрутки */
+    background-color: transparent; /* Цвет фона полосы прокрутки */
+    
+}
+
+/* Устанавливаем стиль для ползунка полосы прокрутки */
+::-webkit-scrollbar-thumb {
+    background-color: var(--button-background-color); /* Цвет ползунка */
+    border-radius: 10px; /* Закругление углов */
+}
+
+/* Убираем стрелочки */
+::-webkit-scrollbar-button {
+    display: none; /* Скрываем стрелочки */
+}
+
+/* Устанавливаем стиль для плавного сужения */
+::-webkit-scrollbar-thumb {
+    background-clip: padding-box; /* Обеспечиваем плавное сужение */
+}

@@ -1,0 +1,26 @@
+:root {
+    --main-color: #7F61DD;
+    --background-color: #ffffff;
+    --form-background-color: #fff;
+    --button-background-color: #a27bfa;
+    --button-color: #ffffff;
+    --header-background-color: #ffffff;
+    --background-img:url(../images/);
+    --form-text-color: #E2E2E2;
+    --label-color: #ffffff;
+    --header-text-color: #7F61DD;
+    --header-logo-color: #333;
+    --toggle-button-color: #1a1a1a;
+    --selected-block-background-color: #313745;
+    --selected-block-text-color: #E5E5E5;
+    --dont-have-account-color: #333;
+    --input-text-color: #1a1a1a;
+    --main-color-hover: #8165e0;
+    --main-background-color-chat: #7F61DD;
+    --chat-message-other-background-color: #cccccca2;
+    --chat-message-other-text-color: #1a1a1a;
+    --chat-message-user-background-color: #7F61DD;
+    --chat-message-user-text-color: #ffffff;
+    --chat-border-bottom-color: #1a1a1a;
+    --chat-contact-last-message-color: #888
+}

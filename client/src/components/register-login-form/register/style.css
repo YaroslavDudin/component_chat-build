@@ -1,0 +1,26 @@
+.error {
+    border: 1px solid red !important;
+}
+.valid{
+    border: 1px solid lime !important;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    color: #333;
+}
+
+a {
+    cursor: pointer !important;
+}

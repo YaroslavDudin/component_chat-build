@@ -1,0 +1,214 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+/*aside {*/
+/*    position: fixed;*/
+/*    top: 0;*/
+/*    left: 0;*/
+/*    width: 250px;*/
+/*    height: 100vh;*/
+/*    background: var(--background-color);*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*    align-items: center;*/
+/*    padding: 20px;*/
+/*    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);*/
+/*    font-family: Arial, sans-serif;*/
+/*}*/
+aside {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 100vh;
+    background: var(--background-color, #ffffff);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+}
+
+aside::after {
+    content: ""; /* Создаем псевдоэлемент */
+    position: absolute;
+    top: 0;
+    right: 0; /* Располагаем справа */
+    width: 2px; /* Толщина линии */
+    height: 100%; /* Высота линии на весь aside */
+    background: linear-gradient(
+            to bottom,
+            rgba(127, 97, 221, 0.5) 0%,
+            #7F61DD 100%,
+            rgba(68, 52, 119, 0.5) 0%
+    ); /* Градиент от заданных цветов */
+}
+
+
+main {
+    margin-left: 250px;
+    padding: 20px;
+    flex: 1;
+}
+
+aside h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--main-color);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+aside nav {
+    width: 100%;
+}
+
+aside nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+aside nav ul li {
+    margin-bottom: 15px;
+    width: 100%; /* Чтобы кнопки занимали всю ширину aside */
+}
+
+aside nav ul li a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Иконка и текст выровнены по левому краю */
+    padding: 8px; /* Пространство внутри кнопки */
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    color: #3d3d3d;
+    border-radius: 8px; /* Скругленные углы кнопки */
+    transition: background 0.3s ease, color 0.3s ease;
+    width: 100%; /* Кнопка растягивается на всю ширину */
+}
+
+aside nav ul li a:hover {
+    color: var(--main-color-hover);
+}
+
+aside nav ul li a img {
+    width: 24px; /* Размер иконок */
+    height: 24px;
+    margin-right: 15px; /* Отступ между иконкой и текстом */
+}
+
+aside nav ul li a span {
+    flex-grow: 1; /* Текст занимает доступное пространство */
+    text-align: left;
+}
+
+aside .profile {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    background: #f1eaff;
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+aside .profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+aside .profile-info {
+    margin-left: 10px;
+}
+
+aside .profile-info p {
+    margin: 0;
+    font-size: 14px;
+    color: #3d3d3d;
+}
+
+aside .profile-info span {
+    font-size: 12px;
+    color: #9b9b9b;
+}
+
+
+aside nav ul li a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 15px; /* Пространство внутри кнопки */
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: #3d3d3d;
+    background: transparent;
+    border-left: 4px solid transparent; /* Добавляем прозрачную палочку слева */
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    width: 100%;
+    cursor: pointer;
+}
+
+aside nav ul li a:hover {
+    color: var(--main-color-hover, #6a5acd); /* Основной цвет при наведении */
+    background: #f9f9f9; /* Фон при наведении */
+}
+
+aside nav ul li a.active {
+    color: var(--main-color, #6a5acd); /* Цвет текста активного элемента */
+    border-left: 4px solid var(--main-color, #6a5acd); /* Цвет палочки слева */
+    background: #f9f9f9; /* Фон активного элемента */
+}
+
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    background: #e2d6f7; /* Фон кнопки (мягкий фиолетовый) */
+    color: #4a4a4a; /* Цвет текста */
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Тень */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Анимация наводки */
+    font-family: "Poppins", sans-serif;
+    margin-top: 200px;
+    margin-bottom: 30px; /* Увеличенный отступ */
+  }
+  
+  .profile-button:hover {
+    transform: scale(1.05); /* Лёгкое увеличение при наведении */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Увеличение тени */
+  }
+  
+  .profile-button img {
+    width: 40px; /* Размер изображения */
+    height: 40px;
+    border-radius: 50%; /* Скругление изображения */
+    object-fit: cover;
+  }
+  
+  .profile-button .profile-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .profile-button .profile-info .profile-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4a4a4a;
+  }
+  
+  .profile-button .profile-info .profile-role {
+    font-size: 12px;
+    color: #999; /* Цвет для роли */
+  }
+  
